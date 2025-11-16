@@ -1,0 +1,227 @@
+<!-- {% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Realce sua melhor versão</h1>
+      <p>Protocolos exclusivos e tecnologias de ponta para cuidados faciais e corporais.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">Agendar agora</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <ul class="selos">
+        <li>Equipe qualificada</li>
+        <li>Atendimento humanizado</li>
+        <li>Resultados naturais</li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1556228724-4ae3e4f5439d?q=80&w=1400&auto=format&fit=crop" alt="Clínica estética moderna">
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="section">
+  <div class="container">
+    <h2>Nossos serviços</h2>
+    <div class="cards">
+      {% for s in servicos %}
+      <article class="card">
+        <h3>{{ s.titulo }}</h3>
+        <p>{{ s.desc }}</p>
+        <div class="preco">{{ s.preco }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="section alt">
+  <div class="container">
+    <h2>Galeria</h2>
+    <div class="masonry">
+      {% for img in galeria %}
+      <figure class="masonry-item">
+        <img src="{{ url_for('static', filename=img.src.replace('static/', '')) }}" loading="lazy" alt="{{ img.alt }}">
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos" class="section">
+  <div class="container">
+    <h2>Depoimentos</h2>
+    <div class="depoimentos">
+      {% for d in depoimentos %}
+      <blockquote class="depo">
+        <p>“{{ d.texto }}”</p>
+        <cite>— {{ d.nome }}</cite>
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section cta-final">
+  <div class="container row between center">
+    <div>
+      <h2>Pronta(o) para transformar sua pele?</h2>
+      <p>Fale com a nossa equipe e faça seu agendamento pelo WhatsApp.</p>
+    </div>
+    <a class="btn primary lg" href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">Agendar no WhatsApp</a>
+  </div>
+</section>
+{% endblock %} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+----------------------------------  base.html  --------------------------------------------
+<!-- <!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ clinic.nome }}</title>
+  <meta name="description" content="Clínica de estética: beleza, bem-estar e confiança. Serviços faciais e corporais com profissionais experientes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container row between center">
+      <p>
+        <img src="{{ url_for('static', filename=clinic.slogan_img) }}" alt="" style="height:40px; vertical-align:middle; margin-right:8px;">
+        {{ clinic.nome_img}}
+      </p>
+      <a class="brand" href="{{ url_for('index') }}"> {{clinic.nome }}</a>
+      <nav class="nav">
+        <a href="#servicos">Serviços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#contato">Contato</a>
+        <a class="btn primary" href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">Agendar</a>
+      </nav>
+    </div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer" id="contato">
+    <div class="container grid-3">
+      <div>
+        <h4>Sobre</h4>
+        <p>{{ clinic.slogan }}</p>
+        <p><strong>Horário:</strong> {{ clinic.horario }}</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p><strong>Endereço:</strong> {{ clinic.endereco }}</p>
+        <p><strong>E-mail:</strong> <a href="mailto:{{ clinic.email }}">{{ clinic.email }}</a></p>
+        <p><strong>WhatsApp:</strong> <a href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">{{ clinic.whatsapp }}</a></p>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <p><a href="{{ clinic.instagram }}" target="_blank" rel="noopener">{{ clinic.instagram }}</a></p>
+        <iframe class="mapa" title="Mapa" src="https://www.google.com/maps?q={{ clinic.endereco|urlencode }}&output=embed" loading="lazy"></iframe>
+      </div>
+    </div>
+    <div class="container creditos">
+      <small>© K4du Dev • Todos os direitos reservados</small>
+    </div>
+  </footer>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+# Conteúdo do site - edite conforme sua clínica
+CLINIC = {
+    "nome": "MF.Esteticista",
+    "nome_img": "images/logo_estetica.jpg",  # logo na pasta static/images
+    "slogan": "Beleza, bem-estar e confiança.",
+    "whatsapp": "+55 21 973497153",
+    "whatsapp_msg": "Olá! Quero agendar um atendimento.",
+    "endereco": "Estrada General Mena Barreto, Novo Horizonte-RJ",
+    "email": "michelleferreiradesigner@gmail.com",
+    "instagram": "https://www.instagram.com/michellef.r_tecestetica/",
+    "horario": "Seg a Sex: 8h às 17h · Sáb: 8h às 14h"
+}
+
+SERVICOS = [
+    {"titulo": "Limpeza de Pele", "desc": "Protocolo completo para revitalização e viço.", "preco": "a partir de R$ 120"},
+    {"titulo": "Peeling Químico", "desc": "Renovação celular e uniformização da pele.", "preco": "a partir de R$ 180"},
+    {"titulo": "Microagulhamento", "desc": "Estímulo de colágeno para textura e firmeza.", "preco": "a partir de R$ 250"},
+    {"titulo": "Botox®", "desc": "Suavização de linhas de expressão com naturalidade.", "preco": "sob consulta"},
+    {"titulo": "Preenchimento", "desc": "Harmonização com ácido hialurônico.", "preco": "sob consulta"},
+    {"titulo": "Depilação", "desc": "Tecnologia para resultados duradouros.", "preco": "planos mensais"},
+]
+
+# Galeria de imagens (todas dentro de static/images/)
+GALERIA = [
+    {"src": "sala.jpg", "alt": "Ambiente clean de clínica"},
+    {"src": "tratamento.jpg", "alt": "Tratamento facial relaxante"},
+    {"src": "pele.jpg", "alt": "Cuidados com a pele"},
+    {"src": "produtos.jpg", "alt": "Produtos profissionais"},
+    {"src": "procedimentos.jpg", "alt": "Sala de procedimentos"},
+    {"src": "pedras.jpg", "alt": "Relax e bem-estar"},
+]
+
+DEPOIMENTOS = [
+    {"nome": "Mariana S.", "texto": "Ambiente acolhedor e equipe super atenciosa. Minha pele mudou muito!"},
+    {"nome": "Bianca A.", "texto": "Serviço impecável, resultados naturais. Recomendo demais!"},
+    {"nome": "Juliana R.", "texto": "Agendamento rápido e profissionais experientes. Amei a experiência!"},
+]
+
+@app.route("/")
+def index():
+    return render_template("index.html",
+                           clinic=CLINIC,
+                           servicos=SERVICOS,
+                           galeria=GALERIA,
+                           depoimentos=DEPOIMENTOS)
+
+@app.route("/obrigado")
+def obrigado():
+    return render_template("obrigado.html", clinic=CLINIC)
+
+@app.route("/erro")
+def erro():
+    return render_template("erro.html", clinic=CLINIC)
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)

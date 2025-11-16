@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="erro">
+  <div class="container">
+    <div class="message-box">
+      <div class="icon error">⚠️</div>
+      <h1>Ops! Algo deu errado</h1>
+      <p>Não foi possível processar sua solicitação.</p>
+      <p class="subtitle">Por favor, tente novamente ou entre em contato diretamente.</p>
+      <div class="actions">
+        <a class="btn primary" href="{{ url_for('index') }}">Voltar para home</a>
+        <a class="btn ghost" href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

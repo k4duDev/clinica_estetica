@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="obrigado">
+  <div class="container">
+    <div class="message-box">
+      <div class="icon">✨</div>
+      <h1>Obrigado!</h1>
+      <p>Sua mensagem foi enviada com sucesso.</p>
+      <p class="subtitle">Em breve entraremos em contato.</p>
+      <div class="actions">
+        <a class="btn primary" href="{{ url_for('index') }}">Voltar para home</a>
+        <a class="btn ghost" href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

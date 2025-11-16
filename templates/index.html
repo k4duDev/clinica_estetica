@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Realce sua melhor versão</h1>
+      <p>Protocolos exclusivos e tecnologias de ponta para cuidados faciais e corporais.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">Agendar agora</a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <ul class="selos">
+        <li>✓ Equipe qualificada</li>
+        <li>✓ Atendimento humanizado</li>
+        <li>✓ Resultados naturais</li>
+      </ul>
+    </div>
+    <div class="hero-media">
+      <img src="{{ url_for('static', filename='images/sala_massagem.jpg') }}" alt="Clínica estética moderna" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- Serviços Section -->
+<section id="servicos" class="section">
+  <div class="container">
+    <h2>Nossos serviços</h2>
+    <p class="subtitle">Tratamentos personalizados para cada necessidade</p>
+    <div class="cards">
+      {% for s in servicos %}
+      <article class="card">
+        <h3>{{ s.titulo }}</h3>
+        <p>{{ s.desc }}</p>
+        <div class="preco">{{ s.preco }}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Galeria Section -->
+<section id="galeria" class="section alt">
+  <div class="container">
+    <h2>Galeria</h2>
+    <p class="subtitle">Conheça nossos espaços e tratamentos</p>
+    <div class="masonry">
+      {% for img in galeria %}
+      <figure class="masonry-item">
+        <img src="{{ url_for('static', filename='images/' ~ img.src) }}" loading="lazy" alt="{{ img.alt }}">
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Depoimentos Section -->
+<section id="depoimentos" class="section">
+  <div class="container">
+    <h2>Depoimentos</h2>
+    <p class="subtitle">O que nossos clientes dizem</p>
+    <div class="depoimentos">
+      {% for d in depoimentos %}
+      <blockquote class="depo">
+        <p>"{{ d.texto }}"</p>
+        <cite>— {{ d.nome }}</cite>
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- CTA Final Section -->
+<section class="section cta-final">
+  <div class="container cta-final-content">
+    <div class="cta-final-text">
+      <h2>Pronta(o) para transformar sua pele?</h2>
+      <p>Fale com a nossa equipe e faça seu agendamento pelo WhatsApp.</p>
+    </div>
+    <a class="btn primary lg" href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">Agendar no WhatsApp</a>
+  </div>
+</section>
+{% endblock %}

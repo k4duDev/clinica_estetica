@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ clinic.nome }} - Clínica de Estética</title>
+  <meta name="description" content="Clínica de estética: beleza, bem-estar e confiança. Serviços faciais e corporais com profissionais experientes.">
+  
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Estilos -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  <meta name="theme-color" content="#ffffff">
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container row between center">
+      <div class="brand-container">
+        <img src="{{ url_for('static', filename=clinic.nome_img) }}" alt="Logo {{ clinic.nome }}" class="logo-img">
+        <span class="brand-text">{{ clinic.nome }}</span>
+      </div>
+      
+      <nav class="nav">
+        <a href="{{ url_for('index') }}#servicos">Serviços</a>
+        <a href="{{ url_for('index') }}#galeria">Galeria</a>
+        <a href="{{ url_for('index') }}#depoimentos">Depoimentos</a>
+        <a href="{{ url_for('index') }}#contato">Contato</a>
+        <a class="btn primary" href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">Agendar</a>
+      </nav>
+      
+      <!-- Menu mobile -->
+      <button class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo principal -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="contato">
+    <div class="container grid-3">
+      <div>
+        <h4>Sobre</h4>
+        <p>{{ clinic.slogan }}</p>
+        <p><strong>Horário:</strong><br>{{ clinic.horario }}</p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p><strong>Endereço:</strong><br>{{ clinic.endereco }}</p>
+        <p><strong>E-mail:</strong><br><a href="mailto:{{ clinic.email }}">{{ clinic.email }}</a></p>
+        <p><strong>WhatsApp:</strong><br><a href="https://wa.me/{{ clinic.whatsapp|replace('+','')|replace(' ','') }}?text={{ clinic.whatsapp_msg|urlencode }}" target="_blank" rel="noopener">{{ clinic.whatsapp }}</a></p>
+      </div>
+      <div>
+        <h4>Redes Sociais</h4>
+        <p><a href="{{ clinic.instagram }}" target="_blank" rel="noopener">Instagram</a></p>
+        <iframe class="mapa" title="Localização no mapa" src="https://www.google.com/maps?q={{ clinic.endereco|urlencode }}&output=embed" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="container creditos">
+      <small>© {{ clinic.nome }} • Todos os direitos reservados • Desenvolvido por K4du Dev</small>
+    </div>
+  </footer>
+  
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
